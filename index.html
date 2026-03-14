@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Seni seviyorum Z❤️</title>
+  <link rel="shortcut icon" type="image/png" href="biz.png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    
+    body {
+      background: linear-gradient(to top, #b2e0f7 60%, #ffffff 100%);
+      transition: background 1s ease, background-color 1s ease;
+      font-family: 'Segoe UI', sans-serif;
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.night {
+      background: linear-gradient(to top, #0d1b2a 70%, #1b263b);
+    }
+
+    body.love-song-mode {
+      background: linear-gradient(180deg, #fdeff2 0%, #e6d0d6 40%, #b3a1a8 80%, #8a7b82 100%);
+    }
+    
+    body.love-song-mode .sun {
+      opacity: 0.2;
+      transform: scale(0.8);
+      filter: grayscale(0.5) hue-rotate(-10deg);
+    }
+    body.love-song-mode .moon {
+      opacity: 0.3;
+    }
+    body.love-song-mode .day-counter,
+    body.love-song-mode #clockDate {
+      background: rgba(255, 220, 230, 0.8);
+      color: #5e4b52;
+    }
+
+    .heart-rain {
+      position: fixed;
+      top: -10vh;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 24px;
+      animation: heartFall linear forwards;
+      color: #ff69b4;
+      filter: drop-shadow(0 0 5px #ffb6c1);
+      user-select: none;
+    }
+    
+    @keyframes heartFall {
+      0% { transform: translateY(-10vh) rotate(0deg) scale(0.8); opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+      box-shadow: 0 0 5px 1px rgba(255, 255, 255, 0.8);
+      will-change: transform;
+    }
+    
+    body.night .star {
+      opacity: 1;
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    
+    .star.twinkle {
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    /* BULUTLAR */
+    .cloud-layer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cloud-realistic {
+      position: absolute;
+      background: linear-gradient(to bottom, 
+        rgba(255,255,255,0.95) 0%, 
+        rgba(255,255,255,0.7) 50%,
+        rgba(255,255,255,0.4) 100%);
+      border-radius: 100px;
+      filter: blur(1px);
+    }
+
+    .cloud-realistic::before,
+    .cloud-realistic::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cloud-realistic::before {
+      width: 50%;
+      height: 120%;
+      top: -40%;
+      left: 15%;
+    }
+
+    .cloud-realistic::after {
+      width: 40%;
+      height: 100%;
+      top: -30%;
+      right: 15%;
+    }
+
+    .cloud-front {
+      width: 200px;
+      height: 80px;
+      opacity: 0.9;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      animation: cloudFloat 25s linear infinite;
+    }
+
+    .cloud-back {
+      width: 120px;
+      height: 50px;
+      opacity: 0.4;
+      filter: blur(2px);
+      animation: cloudFloat 15s linear infinite;
+    }
+
+    .cloud-mid {
+      width: 160px;
+      height: 65px;
+      opacity: 0.65;
+      animation: cloudFloat 35s linear infinite;
+    }
+
+    .cloud-1 { top: 5%; left: -250px; animation-delay: 0s; }
+    .cloud-2 { top: 15%; left: -400px; animation-delay: 5s; transform: scale(0.7); }
+    .cloud-3 { top: 8%; left: -600px; animation-delay: 12s; }
+    .cloud-4 { top: 25%; left: -350px; animation-delay: 8s; transform: scale(0.5); opacity: 0.3; }
+    .cloud-5 { top: 12%; left: -800px; animation-delay: 18s; transform: scale(1.2); }
+
+    @keyframes cloudFloat {
+      0% { transform: translateX(0) translateY(0); }
+      25% { transform: translateX(35vw) translateY(-10px); }
+      50% { transform: translateX(70vw) translateY(5px); }
+      75% { transform: translateX(105vw) translateY(-5px); }
+      100% { transform: translateX(140vw) translateY(0); }
+    }
+
+    body.night .cloud-realistic {
+      background: linear-gradient(to bottom, 
+        rgba(100,120,140,0.6) 0%, 
+        rgba(80,100,120,0.4) 50%,
+        rgba(60,80,100,0.2) 100%);
+    }
+
+    body.love-song-mode .cloud-realistic {
+      background: linear-gradient(to bottom, 
+        rgba(255,182,193,0.9) 0%, 
+        rgba(255,160,170,0.6) 50%,
+        rgba(255,140,150,0.3) 100%);
+    }
+    
+    .sun {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at 30% 30%, #ffffcc, #ffb300);
+      border-radius: 50%;
+      box-shadow: 0 0 20px 10px rgba(255, 215, 0, 0.3);
+      z-index: 10;
+      transition: transform 2s ease, opacity 2s ease;
+    }
+    
+    body.night .sun {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    
+    .moon {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at 30% 30%, #fff, #aaa);
+      border-radius: 50%;
+      box-shadow: 0 0 20px 10px rgba(255,255,255,0.1);
+      z-index: 10;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 2s ease, transform 2s ease;
+    }
+    
+    body.night .moon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .envelope-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px;
+      height: 240px;
+      perspective: 1200px;
+      z-index: 10;
+    }
+
+    /* NABIZ GLOW */
+    .envelope-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 110%;
+      height: 110%;
+      background: radial-gradient(circle, 
+        rgba(255, 105, 180, 0.4) 0%, 
+        rgba(255, 105, 180, 0.2) 30%,
+        rgba(255, 105, 180, 0) 70%);
+      border-radius: 20px;
+      animation: heartbeatGlow 1.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(15px);
+    }
+
+    @keyframes heartbeatGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      15% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.8; }
+      30% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      45% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.9; }
+      60% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    }
+
+    .envelope-wrapper.has-opened::before {
+      animation: fadeOutGlow 1s ease forwards;
+    }
+
+    @keyframes fadeOutGlow {
+      to { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+    }
+    
+    .envelope {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #f9a9b8;
+      border-radius: 5px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    .envelope.open {
+      transform: none !important;
+      pointer-events: none;
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.6s;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .envelope:hover::before {
+      left: 150%;
+    }
+    
+    .flap {
+      position: absolute;
+      width: 100%;
+      height: 100px;
+      top: 0;
+      left: 0;
+      background: #f6899d;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top;
+      transform: rotateX(0deg);
+      transition: transform 1.8s ease-in-out;
+      z-index: 3;
+    }
+    
+    .envelope.open .flap {
+      transform: rotateX(-160deg);
+    }
+    
+    .paper {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      padding: 20px;
+      box-sizing: border-box;
+      transform-origin: bottom;
+      transform: scaleY(0.1);
+      opacity: 0;
+      transition: top 0.8s ease 0.5s, transform 0.8s ease-in-out 1.2s, opacity 0.5s ease-in 1.2s;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .envelope.open .paper {
+      top: 0;
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    
+    .paper p {
+      margin: 0;
+      font-size: 22px;
+      color: #d43f6b;
+      text-align: center;
+      font-weight: bold;
+      line-height: 1.5;
+      background: #fff0f3;
+      padding: 20px 15px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
+      border: 2px solid #ffb6c1;
+      width: 100%;
+    }
+    
+    .click-text {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      color: #fff;
+      z-index: 4;
+      transition: opacity 0.5s ease;
+    }
+    
+    .click-text.hidden {
+      opacity: 0;
+    }
+    
+    .flower {
+      position: absolute;
+      font-size: 24px;
+      animation: float 3s ease-in-out forwards;
+      user-select: none;
+      pointer-events: none;
+    }
+    
+    @keyframes float {
+      0% { transform: scale(0.8) translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: scale(1.5) translate(var(--x), var(--y)) rotate(360deg); opacity: 0; }
+    }
+    
+    /* 3D CSS KALP */
+    .heart {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 36px;
+      z-index: 4;
+      animation: heartbeat 1.6s infinite ease-in-out;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 32px;
+      background: linear-gradient(135deg, #ff6b8b 0%, #ff0844 50%, #c2185b 100%);
+      border-radius: 20px 20px 0 0;
+      transform-origin: bottom center;
+      box-shadow: 
+        inset -2px -2px 6px rgba(255,255,255,0.4),
+        inset 2px 2px 6px rgba(0,0,0,0.2),
+        0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    .heart::before {
+      left: 20px;
+      transform: rotate(-45deg);
+    }
+
+    .heart::after {
+      left: 0;
+      transform: rotate(45deg);
+    }
+    
+    @keyframes heartbeat {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      25% { transform: translateX(-50%) scale(1.15); }
+      50% { transform: translateX(-50%) scale(0.95); }
+      75% { transform: translateX(-50%) scale(1.1); }
+    }
+    
+    .heart.disappear {
+      animation: fadeOutShrink 1s ease forwards;
+    }
+    
+    @keyframes fadeOutShrink {
+      0% { transform: translateX(-50%) scale(1); opacity: 1; }
+      100% { transform: translateX(-50%) scale(0); opacity: 0; }
+    }
+    
+    #clockDate {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 6px 10px;
+      border-radius: 10px;
+      z-index: 99;
+      transition: background 1s, color 1s;
+    }
+    
+    body.night #clockDate {
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+    }
+    
+    .day-counter {
+      position: absolute;
+      bottom: 30px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+      z-index: 99;
+    }
+    
+    body.night .day-counter {
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+    }
+    
+    #musicSelector {
+      position: absolute;
+      top: 50px;
+      left: 10px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    
+    body.night #musicSelector {
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+    }
+    
+    .mode-toggle {
+      position: absolute;
+      bottom: 70px;
+      left: 20px;
+      z-index: 999;
+      display: flex;
+      gap: 10px;
+    }
+    
+    .mode-toggle button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .mode-toggle button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+    
+    .grass {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 80px;
+      background: linear-gradient(to top, #3aa655, #60c06f);
+      border-top-left-radius: 30% 100%;
+      border-top-right-radius: 30% 100%;
+      z-index: 2;
+    }
+    
+    .insan-figuru {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 60px;
+      width: 120px;
+      height: auto;
+      z-index: 3;
+      cursor: pointer;
+    }
+    
+    .grass-field {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100px;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-around;
+      z-index: 4;
+    }
+    
+    .blade {
+      width: 4px;
+      height: 60px;
+      background: linear-gradient(to top, #2e7d32, #81c784);
+      border-radius: 50% 50% 0 0;
+      transform: rotate(-10deg);
+      animation: sway 3s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    
+    .blade:nth-child(even) {
+      transform: rotate(10deg);
+      animation-delay: 1.5s;
+    }
+    
+    @keyframes sway {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+      100% { transform: rotate(0deg); }
+    }
+    
+    .volume-control {
+      position: absolute;
+      bottom: 130px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .volume-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      border: none;
+      cursor: pointer;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      color: white;
+    }
+
+    .volume-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .volume-slider-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 8px 12px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .volume-slider-container.show {
+      display: flex;
+    }
+
+    .volume-slider {
+      width: 120px;
+      height: 5px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      background: #ff6b8b;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .volume-percent {
+      font-size: 14px;
+      font-weight: bold;
+      color: #ff6b8b;
+      min-width: 45px;
+      text-align: right;
+    }
+
+    body.night .volume-slider-container {
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .heart-popup {
+      position: absolute;
+      font-size: 30px;
+      color: #ff4081;
+      z-index: 100;
+      pointer-events: none;
+      animation: floatHeart 1.5s ease-out forwards;
+    }
+    
+    @keyframes floatHeart {
+      0% { transform: translate(-50%, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(-50%, -100px) scale(1.2); opacity: 0; }
+    }
+
+    .birthday-alert {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffd1d1);
+      color: #d43f6b;
+      padding: 30px 50px;
+      border-radius: 100px;
+      font-size: 48px;
+      font-weight: bold;
+      z-index: 10000;
+      box-shadow: 0 0 50px rgba(255,192,203,0.8);
+      border: 3px solid white;
+      animation: birthdayPop 2s ease-in-out;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .birthday-alert.small {
+      font-size: 24px;
+      padding: 15px 30px;
+      top: 30%;
+    }
+
+    @keyframes birthdayPop {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      50% { transform: translate(-50%, -50%) scale(1.2); }
+      80% { transform: translate(-50%, -50%) scale(0.95); }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    .birthday-confetti {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 30px;
+      animation: birthdayFall 3s linear forwards;
+    }
+
+    @keyframes birthdayFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    .typing {
+      border-right: 2px solid #d43f6b;
+      animation: blink 0.8s infinite;
+      padding-right: 3px;
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: #d43f6b; }
+      50% { border-color: transparent; }
+    }
+
+    @media (max-width: 768px) {
+      .envelope-wrapper {
+        width: 280px;
+        height: 210px;
+      }
+      .paper p {
+        font-size: 18px;
+      }
+    }
+
+    /* LENS FLARE EFEKTİ - Güneş/Ay etrafında */
+/* sun ve moon pozisyon/boyut özellikleri yukarıda tanımlı, burada sadece z-index */
+.sun, .moon {
+  z-index: 10;
+}
+
+/* Ana glow */
+.sun::before, .moon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle,
+    rgba(255, 255, 200, 0.4) 0%,
+    rgba(255, 215, 0, 0.2) 30%,
+    rgba(255, 215, 0, 0.1) 50%,
+    transparent 70%);
+  border-radius: 50%;
+  filter: blur(10px);
+  animation: sunPulse 4s ease-in-out infinite;
+}
+
+/* Işık halkası (ring) */
+.sun::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300%;
+  height: 150%;
+  background: radial-gradient(ellipse,
+    transparent 40%,
+    rgba(255, 255, 255, 0.15) 45%,
+    rgba(255, 215, 0, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 55%,
+    transparent 60%);
+  filter: blur(5px);
+  animation: ringRotate 20s linear infinite;
+}
+
+/* Lens flare ışınları */
+.lens-rays {
+  position: absolute;
+  top: 70px;
+  right: 70px;
+  width: 0;
+  height: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.lens-rays::before,
+.lens-rays::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%);
+  filter: blur(2px);
+}
+
+/* Dikey ışın */
+.lens-rays::before {
+  width: 4px;
+  height: 400px;
+  animation: rayPulse 3s ease-in-out infinite;
+}
+
+/* Yatay ışın */
+.lens-rays::after {
+  width: 400px;
+  height: 4px;
+  animation: rayPulse 3s ease-in-out infinite 0.5s;
+}
+
+/* Çapraz ışınlar */
+.lens-rays-diagonal {
+  position: absolute;
+  top: 70px;
+  right: 70px;
+  width: 0;
+  height: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.lens-rays-diagonal::before,
+.lens-rays-diagonal::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%);
+  filter: blur(2px);
+}
+
+.lens-rays-diagonal::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+  animation: rayFade 4s ease-in-out infinite;
+}
+
+.lens-rays-diagonal::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+  animation: rayFade 4s ease-in-out infinite 1s;
+}
+
+/* Animasyonlar */
+@keyframes sunPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes ringRotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes rayPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes rayFade {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Gece modunda Ay için daha soft glow */
+body.night .moon::before {
+  background: radial-gradient(circle,
+    rgba(200, 200, 255, 0.3) 0%,
+    rgba(150, 150, 200, 0.15) 40%,
+    transparent 70%);
+  filter: blur(15px);
+  animation: moonGlow 5s ease-in-out infinite;
+}
+
+body.night .lens-rays,
+body.night .lens-rays-diagonal {
+  opacity: 0.3;
+}
+
+@keyframes moonGlow {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0.9;
+  }
+}
+
+/* Love Song modunda pembe lens flare */
+body.love-song-mode .sun::before {
+  background: radial-gradient(circle,
+    rgba(255, 182, 193, 0.5) 0%,
+    rgba(255, 105, 180, 0.3) 40%,
+    transparent 70%);
+}
+
+body.love-song-mode .lens-rays::before,
+body.love-song-mode .lens-rays::after {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 182, 193, 0.4) 50%,
+    transparent 100%);
+}
+
+/* GELİŞMİŞ YILDIZ SİSTEMİ */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+  will-change: transform, opacity;
+}
+
+/* Yıldız türleri */
+.star.tiny {
+  width: 1px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 2px 1px rgba(255, 255, 255, 0.4);
+}
+
+.star.small {
+  width: 2px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 3px 1px rgba(255, 255, 255, 0.5);
+}
+
+.star.medium {
+  width: 3px;
+  height: 3px;
+  background: white;
+  box-shadow: 0 0 4px 2px rgba(255, 255, 255, 0.6),
+              0 0 8px 4px rgba(200, 220, 255, 0.2);
+}
+
+.star.large {
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #ffffff 0%, #e0f0ff 100%);
+  box-shadow: 0 0 6px 3px rgba(255, 255, 255, 0.8),
+              0 0 12px 6px rgba(180, 200, 255, 0.3);
+}
+
+.star.bright {
+  width: 5px;
+  height: 5px;
+  background: radial-gradient(circle, #ffffff 0%, #c0e0ff 50%, transparent 100%);
+  box-shadow: 0 0 8px 4px rgba(255, 255, 255, 1),
+              0 0 16px 8px rgba(150, 180, 255, 0.4);
+}
+
+/* Renk varyasyonları */
+.star.blue {
+  background: #a8d8ff !important;
+  box-shadow: 0 0 6px 2px rgba(168, 216, 255, 0.8),
+              0 0 12px 4px rgba(100, 149, 237, 0.3) !important;
+}
+
+.star.yellow {
+  background: #fffacd !important;
+  box-shadow: 0 0 6px 2px rgba(255, 250, 205, 0.8),
+              0 0 12px 4px rgba(255, 215, 0, 0.3) !important;
+}
+
+.star.pink {
+  background: #ffd1dc !important;
+  box-shadow: 0 0 6px 2px rgba(255, 209, 220, 0.8),
+              0 0 12px 4px rgba(255, 182, 193, 0.3) !important;
+}
+
+/* Gelişmiş parıltı animasyonları */
+@keyframes twinkle {
+  0%, 100% { 
+    opacity: 0.3; 
+    transform: scale(0.8);
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.2);
+  }
+}
+
+@keyframes slowTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.9); }
+  33% { opacity: 0.8; transform: scale(1.1); }
+  66% { opacity: 0.4; transform: scale(1); }
+}
+
+@keyframes fastTwinkle {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.star.twinkle-slow {
+  animation: slowTwinkle 4s ease-in-out infinite;
+}
+
+.star.twinkle-fast {
+  animation: fastTwinkle 2s ease-in-out infinite;
+}
+
+.star.twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* Gece modunda görünür */
+body.night .star {
+  opacity: 1;
+}
+
+/* Parallax için hazır */
+.star {
+  transition: transform 0.1s ease-out;
+}
+
+  /* ── KAYAN YILDIZ ───────────────────────────────────────────────── */
+  .shooting-star {
+    position: fixed;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.9) 50%, rgba(255,255,220,1) 100%);
+    border-radius: 100px;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    filter: drop-shadow(0 0 4px rgba(255,255,200,0.9));
+  }
+
+  .shooting-star.active {
+    pointer-events: all;
+    cursor: pointer;
+    animation: shootAcross 2.2s ease-out forwards;
+  }
+
+  .shooting-star .star-head {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px 3px rgba(255,255,200,1), 0 0 20px 6px rgba(255,255,150,0.6);
+  }
+
+  @keyframes shootAcross {
+    0%   { opacity: 0; transform: translate(0, 0) rotate(var(--angle)); }
+    5%   { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)); }
+  }
+
+  .wish-popup {
+    position: fixed;
+    z-index: 99998;
+    background: linear-gradient(135deg, rgba(10,5,20,0.92), rgba(30,10,40,0.92));
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 18px 24px;
+    max-width: 260px;
+    text-align: center;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 40px rgba(150,100,255,0.2);
+    pointer-events: none;
+    animation: wishFadeIn 0.4s ease forwards;
+    backdrop-filter: blur(8px);
+  }
+
+  .wish-popup .wish-emoji { font-size: 28px; display: block; margin-bottom: 8px; }
+  .wish-popup .wish-text  { font-size: 15px; line-height: 1.6; color: #e8d8ff; }
+  .wish-popup .wish-hint  { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 8px; }
+
+  @keyframes wishFadeIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0)    scale(1); }
+  }
+  @keyframes wishFadeOut {
+    from { opacity: 1; transform: translateY(0)    scale(1); }
+    to   { opacity: 0; transform: translateY(-10px) scale(0.95); }
+  }
+  /* ────────────────────────────────────────────────────────────────── */
+
+  /* ── MİNİ OYUN ─────────────────────────────────────────────────── */
+  .game-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .game-box {
+    background: linear-gradient(160deg, #fff0f5, #ffe4ec);
+    border-radius: 24px;
+    padding: 24px 20px 20px;
+    width: min(360px, 92vw);
+    box-shadow: 0 20px 60px rgba(255,100,150,0.35);
+    border: 2px solid #ffb6c1;
+    position: relative;
+    text-align: center;
+  }
+
+  body.night .game-box {
+    background: linear-gradient(160deg, #1a0e14, #2a1020);
+    border-color: #ff4d80;
+    color: #ffe0ec;
+  }
+
+  .game-close {
+    position: absolute;
+    top: 12px; right: 14px;
+    background: none; border: none;
+    font-size: 18px; cursor: pointer;
+    color: #c0607a;
+    line-height: 1;
+  }
+
+  .game-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #d43f6b;
+    margin-bottom: 4px;
+  }
+
+  body.night .game-title { color: #ff7aaa; }
+
+  .game-sub {
+    font-size: 13px;
+    color: #a06070;
+    margin-bottom: 10px;
+    min-height: 18px;
+  }
+
+  body.night .game-sub { color: #d09aaa; }
+
+  .game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #d43f6b;
+    margin-bottom: 10px;
+  }
+
+  body.night .game-stats { color: #ff9ab8; }
+
+  .game-canvas {
+    width: 100%;
+    height: 240px;
+    background: linear-gradient(to bottom, #ffe4f0, #fff0f8);
+    border-radius: 16px;
+    border: 1.5px solid #ffb6c1;
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+    margin-bottom: 10px;
+  }
+
+  body.night .game-canvas {
+    background: linear-gradient(to bottom, #1f0a14, #2e1020);
+    border-color: #ff4d80;
+  }
+
+  .game-heart {
+    position: absolute;
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+    animation: fallDown linear forwards;
+    line-height: 1;
+    transition: transform 0.1s;
+    filter: drop-shadow(0 2px 4px rgba(255,80,120,0.4));
+  }
+
+  .game-heart:active { transform: scale(1.4); }
+
+  .game-heart.bomb {
+    font-size: 24px;
+    filter: drop-shadow(0 2px 6px rgba(100,0,0,0.5));
+  }
+
+  @keyframes fallDown {
+    0%   { transform: translateY(-40px) rotate(-15deg); opacity: 1; }
+    100% { transform: translateY(260px) rotate(15deg);  opacity: 0.6; }
+  }
+
+  .game-pop {
+    position: absolute;
+    font-size: 22px;
+    pointer-events: none;
+    animation: popUp 0.6s ease-out forwards;
+    font-weight: 700;
+    color: #d43f6b;
+  }
+
+  @keyframes popUp {
+    0%   { transform: translate(-50%,-50%) scale(0.5); opacity: 1; }
+    100% { transform: translate(-50%,-120%) scale(1.2); opacity: 0; }
+  }
+
+  .game-best {
+    font-size: 13px;
+    color: #b07080;
+    margin-bottom: 12px;
+  }
+
+  body.night .game-best { color: #d09aaa; }
+
+  .game-start-btn {
+    background: linear-gradient(135deg, #ff9a9e, #f472b6);
+    border: none;
+    border-radius: 100px;
+    padding: 10px 28px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255,100,150,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .game-start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255,100,150,0.5);
+  }
+
+  .game-start-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+  }
+  /* ────────────────────────────────────────────────────────────────── */
+
+  /* ── SES GÖRSELLEŞTİRİCİ ───────────────────────────────────────── */
+  .viz-canvas {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  .viz-canvas.active {
+    opacity: 1;
+  }
+  /* ────────────────────────────────────────────────────────────────── */
+
+  /* ── KELEBEKLER ─────────────────────────────────────────────────── */
+  .butterfly {
+    position: fixed;
+    pointer-events: none;
+    z-index: 6;
+    width: 28px;
+    height: 28px;
+    transform-origin: center;
+    animation: butterflyFly linear infinite;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+  }
+
+  .butterfly svg {
+    width: 100%;
+    height: 100%;
+    animation: wingFlap 0.35s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+
+  @keyframes wingFlap {
+    from { transform: scaleX(1);    }
+    to   { transform: scaleX(0.25); }
+  }
+
+  @keyframes butterflyFly {
+    0%   { transform: translate(0px, 0px)     rotate(0deg);   }
+    10%  { transform: translate(20px, -25px)  rotate(8deg);   }
+    20%  { transform: translate(45px, -10px)  rotate(-5deg);  }
+    30%  { transform: translate(30px, 15px)   rotate(10deg);  }
+    40%  { transform: translate(-10px, 25px)  rotate(-8deg);  }
+    50%  { transform: translate(-35px, 5px)   rotate(5deg);   }
+    60%  { transform: translate(-40px, -20px) rotate(-10deg); }
+    70%  { transform: translate(-15px, -30px) rotate(7deg);   }
+    80%  { transform: translate(15px, -15px)  rotate(-4deg);  }
+    90%  { transform: translate(25px, 10px)   rotate(6deg);   }
+    100% { transform: translate(0px, 0px)     rotate(0deg);   }
+  }
+  /* ────────────────────────────────────────────────────────────────── */
+
+  /* ── NEON TV ─────────────────────────────────────────────────── */
+  .neon-tv {
+    position: absolute;
+    right: 60px;
+    bottom: 30px;
+    width: 260px;
+    z-index: 15;
+    display: none;
+  }
+  .neon-tv.visible {
+    display: block;
+    animation: neonAppear 0.6s ease forwards;
+  }
+  @keyframes neonAppear {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .neon-tv-screen {
+    position: relative;
+    width: 100%;
+    padding-top: 62%;
+    background: #0a0a0a;
+    border-radius: 4px;
+    border: 8px solid #111;
+    box-shadow:
+      0 0 0 2px #444,
+      0 0 0 4px #111,
+      0 0 0 6px #555,
+      0 6px 30px rgba(0,0,0,0.8),
+      inset 0 0 10px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+  .neon-video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 9px;
+  }
+  .neon-tv-static {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0a0a;
+    border-radius: 0;
+    transition: opacity 0.5s ease;
+  }
+  .neon-tv-static.hidden { opacity: 0; pointer-events: none; }
+  .static-text {
+    font-size: 48px;
+    opacity: 0.5;
+  }
+  .neon-billboard-pole {
+    width: 14px;
+    height: 200px;
+    background: linear-gradient(to right, #1a1a1a, #444, #1a1a1a);
+    margin: 0 auto;
+    border-left: 1px solid #555;
+    border-right: 1px solid #555;
+    box-shadow: 2px 0 6px rgba(0,0,0,0.5);
+  }
+  body.night .neon-tv-screen {
+    box-shadow:
+      0 0 0 2px #333,
+      0 0 0 4px #111,
+      0 0 0 6px #444,
+      0 6px 40px rgba(0,0,0,0.9),
+      inset 0 0 10px rgba(0,0,0,0.5);
+  }
+  /* ────────────────────────────────────────────────────────────────── */
+
+  /* Hareket hassasiyeti olan kullanıcılar için animasyonları kapat */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  </style>
+</head>
+<body>
+
+<audio id="bgMusic" src="Steve Lacy - Dark Red.mp3" loop></audio>
+
+<div id="birthdayAlert" class="birthday-alert" style="display: none;">🎂</div>
+
+<div id="dayCounter" class="day-counter"></div>
+
+<!-- Lens Flare Işınları -->
+<div class="lens-rays"></div>
+<div class="lens-rays-diagonal"></div>
+
+<!-- Mevcut güneş ve ay -->
+<div class="sun" id="sun"></div>
+<div class="moon" id="moon"></div>
+
+<div class="cloud-layer">
+  <div class="cloud-realistic cloud-back cloud-4"></div>
+  <div class="cloud-realistic cloud-mid cloud-2"></div>
+  <div class="cloud-realistic cloud-mid cloud-5"></div>
+  <div class="cloud-realistic cloud-front cloud-1"></div>
+  <div class="cloud-realistic cloud-front cloud-3"></div>
+</div>
+
+<div id="clockDate"></div>
+
+<div id="musicSelector">
+  <label for="musicMenu">🎵 Şarkı Seç:</label>
+  <select id="musicMenu">
+    <option value="Lost in Silence (Aphelios Song).mp3">Lost in Silence</option>
+    <option value="Steve Lacy - Dark Red.mp3">Dark Red</option>
+    <option value="Arctic Monkeys - I Wanna Be Yours.mp3">I Wanna Be Yours</option>
+    <option value="Fontaines D.C. - I Love You .mp3">i love you</option>
+    <option value="Chris Grey - LET THE WORLD BURN (Official Lyric Video).mp3">Let the world burn</option>
+    <option value="Ravyn Lenae - Love Me Not.mp3" selected>Love Me Not</option>
+    <option value="Love You Like A Love Song.mp3">❤️ Love You Like A Love Song</option>
+    <option value="manifest - Başrol Sensin  Official Music Video.mp3">başrol sensin</option>
+  </select>
+</div>
+
+<div class="envelope-wrapper" id="envelopeWrapper">
+  <div class="envelope" id="envelope">
+    <div class="flap" id="flap"></div>
+    <div class="heart"></div>
+    <div class="paper">
+      <p id="valentineMessage"><span class="message">...</span></p>
+    </div>
+    <div class="click-text" id="clickText">💟 Tıkla ve aç</div>
+  </div>
+</div>
+
+<div class="mode-toggle">
+  <button onclick="setMode('day')">Gündüz</button>
+  <button onclick="setMode('night')">Gece</button>
+  <button onclick="openGame()">🎮 Oyun</button>
+</div>
+
+<!-- MİNİ OYUN OVERLAY -->
+<div id="gameOverlay" class="game-overlay" style="display:none;">
+  <div class="game-box">
+    <button class="game-close" onclick="closeGame()">✕</button>
+    <div class="game-title">💖 Kalp Yakala!</div>
+    <div class="game-sub" id="gameStatus">Başlamak için tıkla</div>
+    <div class="game-stats">
+      <span>❤️ <span id="gameScore">0</span></span>
+      <span>💔 <span id="gameMisses">0</span> / 5</span>
+      <span>⏱ <span id="gameTimer">30</span>s</span>
+    </div>
+    <div class="game-canvas" id="gameCanvas"></div>
+    <div class="game-best">En yüksek: <span id="gameBest">0</span> 💘</div>
+    <button class="game-start-btn" id="gameStartBtn" onclick="startGame()">Başla 💝</button>
+  </div>
+</div>
+
+<div class="volume-control">
+  <button class="volume-btn" id="volumeBtn">🔊</button>
+  <div class="volume-slider-container" id="volumeSliderContainer">
+    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
+    <span class="volume-percent" id="volumePercent">70%</span>
+  </div>
+</div>
+
+<!-- SES GÖRSELLEŞTİRİCİ -->
+<canvas id="vizCanvas" class="viz-canvas"></canvas>
+
+<div class="grass"></div>
+
+<!-- NEON TV -->
+<div class="neon-tv" id="neonTv">
+  <div class="neon-tv-screen">
+    <video id="neonVideo" class="neon-video" loop muted playsinline>
+      <source src="manifest_video.mp4" type="video/mp4">
+    </video>
+    <div class="neon-tv-static" id="neonStatic">
+      <div class="static-text">📺</div>
+    </div>
+  </div>
+  <div class="neon-billboard-pole"></div>
+</div>
+
+<img src="biz2.png" class="insan-figuru" alt="biz">
+
+<div class="grass-field">
+  <div class="blade"></div>
+  <div class="blade"></div>
+  <div class="blade"></div>
+  <div class="blade"></div>
+  <div class="blade"></div>
+  <div class="blade"></div>
+  <div class="blade"></div>
+</div>
+
+<script>
+  // GLOBAL FONKSİYONLAR (her yerden erişilebilir)
+
+  // ── Kolay değiştirilebilir ayarlar ──────────────────────────────
+  const CONFIG = {
+    startDate:     new Date(2025, 5, 14),   // Birliktelik başlangıcı (ay 0-tabanlı)
+    birthday:      { day: 3, month: 8 },    // Doğum günü (month: 1-tabanlı)
+    birthdayName:  'ZEYNEP',
+    defaultSong:   'Steve Lacy - Dark Red.mp3',
+    loveSong:      'Love You Like A Love Song.mp3',
+  };
+  // ────────────────────────────────────────────────────────────────
+  function getTimeBasedMessage() {
+    const now = new Date();
+    const hours = now.getHours();
+    if (hours >= 5 && hours < 12) return"günaydın";
+    else if (hours >= 12 && hours < 18) return "tünaydın";
+    else if (hours >= 18 && hours < 22) return "iyi akşamlar";
+    else return "iyi geceler";
+  }
+
+  function createFlowers() {
+    const emojis = ["🌸", "🌼", "🌺", "💮", "🌷"];
+    for (let i = 0; i < 30; i++) {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      flower.style.left = Math.random() * window.innerWidth + 'px';
+      flower.style.top = Math.random() * window.innerHeight + 'px';
+      flower.style.setProperty('--x', (Math.random() - 0.5) * 400 + 'px');
+      flower.style.setProperty('--y', -Math.random() * 300 - 100 + 'px');
+      flower.style.animationDelay = Math.random() + 's';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 4000);
+    }
+  }
+
+  function checkBirthday() {
+    const now = new Date();
+    const day = now.getDate();
+    const month = now.getMonth() + 1;
+    
+    if (day === CONFIG.birthday.day && month === CONFIG.birthday.month) {
+      showBirthdayCelebration(CONFIG.birthdayName, "🎉");
+      return true;
+    }
+    return false;
+  }
+
+  function showBirthdayCelebration(name, emoji) {
+    const messages = [
+      `🎂 İYİ Kİ DOĞDUN ${name}! 🎂`,
+      `💝 DOĞUM GÜNÜN KUTLU OLSUN ${name}! 💝`,
+      `🎈 MUTLU YILLAR ${name}! 🎈`,
+    ];
+    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+    const alert = document.getElementById('birthdayAlert');
+    alert.innerHTML = randomMessage;
+    alert.style.display = 'block';
+    
+    setTimeout(() => {
+      alert.classList.add('small');
+      alert.innerHTML = `🎂 ${emoji} ${name} 🎂`;
+    }, 3000);
+    
+    setTimeout(() => {
+      alert.style.animation = 'fadeOut 1s';
+      setTimeout(() => {
+        alert.style.display = 'none';
+        alert.style.animation = '';
+        alert.classList.remove('small');
+      }, 1000);
+    }, 10000);
+    
+    startBirthdayConfetti();
+  }
+
+  function startBirthdayConfetti() {
+    const emojis = ['🎂', '🎈', '🎉', '🎊', '🎁', '💝', '✨', '🌟', '⭐', '🕯️'];
+    for (let i = 0; i < 100; i++) {
+      setTimeout(() => {
+        const confetti = document.createElement('div');
+        confetti.className = 'birthday-confetti';
+        confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        confetti.style.fontSize = (Math.random() * 30 + 20) + 'px';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }, i * 100);
+    }
+  }
+
+  function createBirthdayFlowers() {
+    const emojis = ['🎂', '🎈', '🎉', '🎊', '🎁', '💝', '🌸', '🌼', '🌺'];
+    for (let i = 0; i < 50; i++) {
+      setTimeout(() => {
+        const flower = document.createElement('div');
+        flower.className = 'flower';
+        flower.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        flower.style.left = Math.random() * window.innerWidth + 'px';
+        flower.style.top = Math.random() * window.innerHeight + 'px';
+        flower.style.fontSize = (Math.random() * 30 + 20) + 'px';
+        flower.style.setProperty('--x', (Math.random() - 0.5) * 500 + 'px');
+        flower.style.setProperty('--y', -Math.random() * 400 - 100 + 'px');
+        flower.style.animationDuration = '4s';
+        document.body.appendChild(flower);
+        setTimeout(() => flower.remove(), 4000);
+      }, i * 50);
+    }
+  }
+
+  function isValentinesDay() {
+    const today = new Date();
+    return (today.getDate() === 14 && today.getMonth() + 1 === 2);
+  }
+
+  // ANA KOD
+  (function() {
+    const music = document.getElementById('bgMusic');
+    const musicMenu = document.getElementById('musicMenu');
+    const body = document.body;
+    const volumeBtn = document.getElementById('volumeBtn');
+    const volumeSliderContainer = document.getElementById('volumeSliderContainer');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const volumePercent = document.getElementById('volumePercent');
+    const envelope = document.getElementById('envelope');
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const clickText = document.getElementById('clickText');
+    const heart = document.querySelector('.heart');
+
+    let isLoveSongActive = false;
+    let rainInterval = null;
+    let hasTyped = false;
+
+    // Volume kontrolü
+    volumeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      volumeSliderContainer.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!volumeSliderContainer.contains(e.target) && !volumeBtn.contains(e.target)) {
+        volumeSliderContainer.classList.remove('show');
+      }
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      const vol = e.target.value;
+      music.volume = vol;
+      const percent = Math.round(vol * 100);
+      volumePercent.textContent = percent + '%';
+      
+      if (vol == 0) volumeBtn.textContent = '🔇';
+      else if (vol < 0.3) volumeBtn.textContent = '🔈';
+      else if (vol < 0.7) volumeBtn.textContent = '🔉';
+      else volumeBtn.textContent = '🔊';
+    });
+
+    music.volume = 0.7;
+
+    // 3D Tilt efekti
+    envelopeWrapper.addEventListener('mousemove', (e) => {
+      if (envelope.classList.contains('open')) return;
+      const rect = envelope.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateY = ((x - centerX) / centerX) * 12;
+      const rotateX = -((y - centerY) / centerY) * 12;
+      envelope.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+    });
+
+    envelopeWrapper.addEventListener('mouseleave', () => {
+      if (!envelope.classList.contains('open')) {
+        envelope.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+      }
+    });
+
+    // Zarf tıklama - ana olay
+    envelopeWrapper.addEventListener('click', (e) => {
+      if (envelope.classList.contains('open')) return;
+      
+      envelope.classList.add('open');
+      envelopeWrapper.classList.add('has-opened');
+      clickText.classList.add('hidden');
+      heart.classList.add('disappear');
+      
+      // Typewriter
+      if (!hasTyped) {
+        hasTyped = true;
+        const msgEl = document.getElementById('valentineMessage');
+        const text = isValentinesDay() ? '14 Şubat\nSevgililer Günün Kutlu Olsun ❤️' : getTimeBasedMessage();
+        
+        msgEl.innerHTML = '<span class="typing"></span>';
+        const span = msgEl.querySelector('.typing');
+        let i = 0;
+        let accumulated = '';
+        
+        const interval = setInterval(() => {
+          if (i < text.length) {
+            if (text.charAt(i) === '\n') {
+              accumulated += '<br>';
+            } else {
+              // HTML özel karakterlerini escape et
+              const ch = text.charAt(i);
+              accumulated += ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch;
+            }
+            span.innerHTML = accumulated;
+            i++;
+          } else {
+            clearInterval(interval);
+            span.style.borderRight = 'none';
+          }
+        }, 100);
+      }
+      
+      // Çiçekler
+      createFlowers();
+      if (checkBirthday()) createBirthdayFlowers();
+      
+      // Müzik
+      if (music.paused) music.play().catch(() => {});
+    });
+
+    // Karakter tıklama
+    document.querySelector('.insan-figuru').addEventListener('click', function(e) {
+      e.stopPropagation();
+      const rect = this.getBoundingClientRect();
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.innerHTML = '❤️';
+          h.className = 'heart-popup';
+          h.style.left = (rect.left + Math.random() * rect.width) + 'px';
+          h.style.top = (rect.top + Math.random() * rect.height) + 'px';
+          h.style.fontSize = (15 + Math.random() * 15) + 'px';
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 1500);
+        }, i * 200);
+      }
+    });
+
+    // Love song modu
+    function activateLoveSongMode(activate) {
+      if (activate) {
+        body.classList.add('love-song-mode');
+        if (!rainInterval) {
+          rainInterval = setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart-rain';
+            heart.innerHTML = ['❤️','💖','💗','💓','💕','💘'][Math.floor(Math.random()*6)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 20) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+          }, 1000);
+        }
+      } else {
+        body.classList.remove('love-song-mode');
+        if (rainInterval) {
+          clearInterval(rainInterval);
+          rainInterval = null;
+        }
+        // Ekranda kalan kalp elementlerini temizle
+        document.querySelectorAll('.heart-rain').forEach(el => el.remove());
+      }
+    }
+
+    // Şarkıya göre karakter görseli değişimi
+    const songCharacterMap = {
+      'manifest - Başrol Sensin  Official Music Video.mp3': { src: 'manifest.png', width: '250px', bottom: '50px' },
+    };
+    const defaultCharacter = { src: 'biz2.png', width: '120px', bottom: '60px' };
+
+    function updateCharacterImage(songSrc) {
+      const figur = document.querySelector('.insan-figuru');
+      if (!figur) return;
+      const config = songCharacterMap[songSrc] || defaultCharacter;
+      figur.style.transition = 'opacity 0.4s ease';
+      figur.style.opacity = '0';
+      setTimeout(() => {
+        figur.src = config.src;
+        figur.style.width = config.width;
+        figur.style.bottom = config.bottom;
+        figur.style.opacity = '1';
+      }, 400);
+    }
+
+    musicMenu.addEventListener('change', (e) => {
+      music.pause();
+      music.src = e.target.value;
+      music.load();
+      music.play().catch(() => {});
+      activateLoveSongMode(e.target.value === CONFIG.loveSong);
+      updateCharacterImage(e.target.value);
+
+      // Neon TV — sadece başrol sensin'de göster
+      const neonTv = document.getElementById('neonTv');
+      const neonVideo = document.getElementById('neonVideo');
+      const neonStatic = document.getElementById('neonStatic');
+      const isManifest = e.target.value === 'manifest - Başrol Sensin  Official Music Video.mp3';
+
+      if (isManifest) {
+        neonTv.classList.add('visible');
+        neonVideo.play().then(() => {
+          neonStatic.classList.add('hidden');
+        }).catch(() => {
+          neonStatic.classList.remove('hidden');
+        });
+      } else {
+        neonTv.classList.remove('visible');
+        neonVideo.pause();
+        neonVideo.currentTime = 0;
+        neonStatic.classList.remove('hidden');
+      }
+    });
+
+    // Gündüz/Gece modu
+    window.setMode = function(mode) {
+      if (mode === 'night') body.classList.add('night');
+      else body.classList.remove('night');
+      createStars();
+    };
+
+function createStars() {
+  // Eski yıldızları temizle
+  document.querySelectorAll('.star').forEach(s => s.remove());
+  
+  if (!document.body.classList.contains('night')) return;
+  
+  // Yıldız yoğunluğu (daha fazla yıldız)
+  const starCount = 250;
+  
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    
+    // Rastgele boyut (ağırlıklı olarak küçük yıldızlar)
+    const rand = Math.random();
+    let sizeClass = 'tiny';
+    if (rand > 0.995) sizeClass = 'bright';
+    else if (rand > 0.97) sizeClass = 'large';
+    else if (rand > 0.90) sizeClass = 'medium';
+    else if (rand > 0.70) sizeClass = 'small';
+    
+    star.classList.add(sizeClass);
+    
+    // Rastgele renk (nadiren mavi/sarı/pembe)
+    const colorRand = Math.random();
+    if (colorRand > 0.99) star.classList.add('pink');
+    else if (colorRand > 0.96) star.classList.add('yellow');
+    else if (colorRand > 0.92) star.classList.add('blue');
+    
+    // Rastgele parıltı hızı
+    const twinkleRand = Math.random();
+    if (twinkleRand > 0.6) {
+      if (twinkleRand > 0.85) star.classList.add('twinkle-fast');
+      else if (twinkleRand < 0.75) star.classList.add('twinkle-slow');
+      else star.classList.add('twinkle');
+    }
+    
+    // Rastgele pozisyon (üst %70'lik alana yoğunlaş)
+    const topPos = Math.pow(Math.random(), 0.7) * 80; // Üstte daha yoğun
+    const leftPos = Math.random() * 100;
+    
+    star.style.top = topPos + '%';
+    star.style.left = leftPos + '%';
+    
+    // Rastgele animasyon gecikmesi
+    star.style.animationDelay = Math.random() * 5 + 's';
+    
+    // Parallax için katman (hız)
+    star.dataset.layer = (Math.random() * 2 + 0.5).toFixed(1);
+    
+    frag.appendChild(star);
+  }
+  document.body.appendChild(frag);
+}
+
+    // Saat ve tarih
+    function updateClockDate() {
+      const now = new Date();
+      const time = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const date = now.toLocaleDateString('tr-TR', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+      document.getElementById("clockDate").innerText = time + ' — ' + date;
+    }
+    setInterval(updateClockDate, 1000);
+    updateClockDate();
+
+    // Gün sayacı
+    function updateDaysTogether() {
+      const diffDays = Math.floor((new Date() - CONFIG.startDate) / (1000 * 60 * 60 * 24));
+      document.getElementById("dayCounter").innerHTML = diffDays + ' gündür dünya daha renkli 💖';
+    }
+    updateDaysTogether();
+
+    // Başlangıç
+    window.addEventListener('load', () => {
+      if (isValentinesDay()) {
+        music.src = CONFIG.loveSong;
+        musicMenu.value = CONFIG.loveSong;
+        activateLoveSongMode(true);
+      } else {
+        music.src = CONFIG.defaultSong;
+        musicMenu.value = CONFIG.defaultSong;
+      }
+      music.load();
+      createStars();
+      checkBirthday();
+    });
+
+    // İlk tıklamada müzik
+    document.addEventListener('click', function initMusic() {
+      if (music.paused) music.play().catch(() => {});
+      document.removeEventListener('click', initMusic);
+    }, { once: true });
+
+    // ── KAYAN YILDIZ ─────────────────────────────────────────────────
+    const wishMessages = [
+      { emoji: '🌠', text: 'Seninle geçirdiğim her an\nbir dilek kadar değerli.' },
+      { emoji: '💫', text: 'Bu yıldız senin için aktı.\nDileğin her zaman yanında.' },
+      { emoji: '✨', text: 'Seni sevmek en büyük\nşansım.' },
+      { emoji: '🌙', text: 'Gece ne kadar karanlık olsa\nsen ışığımsın.' },
+      { emoji: '💜', text: 'Bir dilek tutuldu...\nO dilek sensin.' },
+      { emoji: '🌟', text: 'Gökyüzündeki en parlak\nyıldızdan daha güzelsin.' },
+      { emoji: '🎇', text: 'Seninle her gece\nmucize gibi geçiyor.' },
+    ];
+
+    let shootingStarTimeout = null;
+
+    function spawnShootingStar() {
+      if (!document.body.classList.contains('night')) return;
+
+      const star = document.createElement('div');
+      star.className = 'shooting-star';
+      star.innerHTML = '<div class="star-head"></div>';
+
+      // Başlangıç: ekranın üst-sol bölgesinde rastgele
+      const startX = Math.random() * window.innerWidth * 0.6;
+      const startY = Math.random() * window.innerHeight * 0.35;
+      const angle = 20 + Math.random() * 20; // 20–40 derece
+      const distance = 300 + Math.random() * 250;
+      const rad = angle * Math.PI / 180;
+      const tx = Math.cos(rad) * distance;
+      const ty = Math.sin(rad) * distance;
+
+      star.style.left = startX + 'px';
+      star.style.top  = startY + 'px';
+      star.style.setProperty('--angle', angle + 'deg');
+      star.style.setProperty('--tx', tx + 'px');
+      star.style.setProperty('--ty', ty + 'px');
+
+      document.body.appendChild(star);
+      // Küçük gecikme sonra active yap (CSS geçişi tetiklensin)
+      requestAnimationFrame(() => star.classList.add('active'));
+
+      // Tıklanınca dilek mesajı göster
+      star.addEventListener('click', () => {
+        const msg = wishMessages[Math.floor(Math.random() * wishMessages.length)];
+        showWishPopup(startX + tx / 2, startY + ty / 2, msg);
+        star.remove();
+      });
+
+      // 2.5s sonra temizle
+      setTimeout(() => { if (star.parentNode) star.remove(); }, 2500);
+    }
+
+    function showWishPopup(x, y, msg) {
+      // Eskiyi temizle
+      document.querySelectorAll('.wish-popup').forEach(el => el.remove());
+
+      const popup = document.createElement('div');
+      popup.className = 'wish-popup';
+      popup.innerHTML = `<span class="wish-emoji">${msg.emoji}</span>
+        <div class="wish-text">${msg.text.replace('\n','<br>')}</div>
+        <div class="wish-hint">🌠 kayan yıldıza dokundun</div>`;
+
+      // Ekran sınırlarını aşmasın
+      const px = Math.min(Math.max(x - 130, 10), window.innerWidth - 280);
+      const py = Math.min(Math.max(y - 80, 10), window.innerHeight - 160);
+      popup.style.left = px + 'px';
+      popup.style.top  = py + 'px';
+
+      document.body.appendChild(popup);
+
+      setTimeout(() => {
+        popup.style.animation = 'wishFadeOut 0.5s ease forwards';
+        setTimeout(() => popup.remove(), 500);
+      }, 3500);
+    }
+
+    // Gece modundayken her 8–15 saniyede bir kayan yıldız
+    function scheduleShootingStar() {
+      const delay = 8000 + Math.random() * 7000;
+      shootingStarTimeout = setTimeout(() => {
+        spawnShootingStar();
+        scheduleShootingStar();
+      }, delay);
+    }
+
+    // setMode override: gece açılınca kayan yıldız başlat
+    const _origSetMode = window.setMode;
+    window.setMode = function(mode) {
+      _origSetMode(mode);
+      clearTimeout(shootingStarTimeout);
+      if (mode === 'night') scheduleShootingStar();
+    };
+    // ─────────────────────────────────────────────────────────────────
+
+    // ── MİNİ OYUN ────────────────────────────────────────────────────
+    let gameRunning = false;
+    let gameScore = 0;
+    let gameMisses = 0;
+    let gameTimeLeft = 30;
+    let gameBest = 0;
+    let gameIntervals = [];
+
+    window.openGame = function() {
+      document.getElementById('gameOverlay').style.display = 'flex';
+    }
+
+    window.closeGame = function() {
+      endGame(true);
+      document.getElementById('gameOverlay').style.display = 'none';
+    }
+
+    window.startGame = function() {
+      if (gameRunning) return;
+      gameRunning = true;
+      gameScore = 0;
+      gameMisses = 0;
+      gameTimeLeft = 30;
+
+      document.getElementById('gameScore').textContent = 0;
+      document.getElementById('gameMisses').textContent = 0;
+      document.getElementById('gameTimer').textContent = 30;
+      document.getElementById('gameStatus').textContent = 'Kalpleri yakala! 💝';
+      document.getElementById('gameStartBtn').disabled = true;
+
+      const canvas = document.getElementById('gameCanvas');
+      canvas.innerHTML = '';
+
+      // Kalp yağdır
+      const spawnInterval = setInterval(() => {
+        if (!gameRunning) { clearInterval(spawnInterval); return; }
+        spawnHeart();
+      }, 700);
+      gameIntervals.push(spawnInterval);
+
+      // Ara sıra bomba (kötü kalp) ekle
+      const bombInterval = setInterval(() => {
+        if (!gameRunning) { clearInterval(bombInterval); return; }
+        if (Math.random() < 0.3) spawnBomb();
+      }, 2000);
+      gameIntervals.push(bombInterval);
+
+      // Geri sayım
+      const timerInterval = setInterval(() => {
+        if (!gameRunning) { clearInterval(timerInterval); return; }
+        gameTimeLeft--;
+        document.getElementById('gameTimer').textContent = gameTimeLeft;
+        if (gameTimeLeft <= 0) endGame(false);
+      }, 1000);
+      gameIntervals.push(timerInterval);
+    }
+
+    function spawnHeart() {
+      const canvas = document.getElementById('gameCanvas');
+      const hearts = ['❤️','💖','💗','💓','💕','💘','💝'];
+      const el = document.createElement('div');
+      el.className = 'game-heart';
+      el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      const canvasW = canvas.offsetWidth;
+      el.style.left = (Math.random() * (canvasW - 40) + 5) + 'px';
+      el.style.top = '-40px';
+      const duration = (Math.random() * 1.5 + 2) + 's';
+      el.style.animationDuration = duration;
+      el.style.fontSize = (22 + Math.random() * 16) + 'px';
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!gameRunning) return;
+        gameScore++;
+        document.getElementById('gameScore').textContent = gameScore;
+        showPop(canvas, e.offsetX || parseInt(el.style.left) + 15, parseInt(el.style.top) + 15, '+1 💖');
+        el.remove();
+      });
+
+      canvas.appendChild(el);
+
+      // Kaçarsa miss say
+      setTimeout(() => {
+        if (el.parentNode) {
+          el.remove();
+          gameMisses++;
+          document.getElementById('gameMisses').textContent = gameMisses;
+          if (gameMisses >= 5) endGame(false);
+        }
+      }, parseFloat(duration) * 1000);
+    }
+
+    function spawnBomb() {
+      const canvas = document.getElementById('gameCanvas');
+      const el = document.createElement('div');
+      el.className = 'game-heart bomb';
+      el.textContent = '💔';
+      const canvasW = canvas.offsetWidth;
+      el.style.left = (Math.random() * (canvasW - 40) + 5) + 'px';
+      el.style.top = '-40px';
+      const duration = (Math.random() * 1 + 1.8) + 's';
+      el.style.animationDuration = duration;
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!gameRunning) return;
+        gameScore = Math.max(0, gameScore - 1);
+        document.getElementById('gameScore').textContent = gameScore;
+        showPop(canvas, e.offsetX || parseInt(el.style.left) + 15, parseInt(el.style.top) + 15, '-1 💔');
+        el.remove();
+      });
+
+      canvas.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, parseFloat(duration) * 1000);
+    }
+
+    function showPop(canvas, x, y, text) {
+      const pop = document.createElement('div');
+      pop.className = 'game-pop';
+      pop.textContent = text;
+      pop.style.left = x + 'px';
+      pop.style.top = y + 'px';
+      canvas.appendChild(pop);
+      setTimeout(() => pop.remove(), 600);
+    }
+
+    function endGame(silent) {
+      gameRunning = false;
+      gameIntervals.forEach(clearInterval);
+      gameIntervals = [];
+      document.getElementById('gameCanvas').innerHTML = '';
+      document.getElementById('gameStartBtn').disabled = false;
+
+      if (!silent) {
+        if (gameScore > gameBest) {
+          gameBest = gameScore;
+          document.getElementById('gameBest').textContent = gameBest;
+        }
+        const msgs = [
+          `${gameScore} kalp yakaladın! 💖`,
+          `Harika! ${gameScore} puan! 🎉`,
+          `${gameScore} kalple rekor kırdın! 💘`,
+        ];
+        document.getElementById('gameStatus').textContent =
+          gameScore >= 15 ? `Mükemmel! ${gameScore} kalp! 🏆` :
+          gameScore >= 8  ? msgs[Math.floor(Math.random() * msgs.length)] :
+          `${gameScore} kalp... Bir daha dene! 💪`;
+      } else {
+        document.getElementById('gameStatus').textContent = 'Başlamak için tıkla';
+      }
+    }
+    // ─────────────────────────────────────────────────────────────────
+
+    // ── SES GÖRSELLEŞTİRİCİ ─────────────────────────────────────────
+    (function() {
+      const vizCanvas = document.getElementById('vizCanvas');
+      const ctx = vizCanvas.getContext('2d');
+      let audioCtx, analyser, source, animFrame;
+      let connected = false;
+      let isNight = () => document.body.classList.contains('night');
+
+      function resize() {
+        vizCanvas.width  = window.innerWidth;
+        vizCanvas.height = 90;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function connectAudio() {
+        if (connected) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioCtx({ latencyHint: 'playback', sampleRate: 44100 });
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 2048;
+          analyser.smoothingTimeConstant = 0.75;
+          analyser.minDecibels = -90;
+          analyser.maxDecibels = -10;
+          source = audioCtx.createMediaElementSource(music);
+
+          // Compressor: ani ses patlamalarını önler, bozulmayı azaltır
+          const compressor = audioCtx.createDynamicsCompressor();
+          compressor.threshold.setValueAtTime(-24, audioCtx.currentTime);
+          compressor.knee.setValueAtTime(30, audioCtx.currentTime);
+          compressor.ratio.setValueAtTime(6, audioCtx.currentTime);
+          compressor.attack.setValueAtTime(0.003, audioCtx.currentTime);
+          compressor.release.setValueAtTime(0.25, audioCtx.currentTime);
+
+          source.connect(compressor);
+          compressor.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          connected = true;
+        } catch(e) {
+          // Tarayıcı desteklemiyorsa sessizce geç
+        }
+      }
+
+      function draw() {
+        animFrame = requestAnimationFrame(draw);
+        if (!analyser) return;
+
+        const W = vizCanvas.width;
+        const H = vizCanvas.height;
+        const bufLen = analyser.frequencyBinCount;
+        const data   = new Uint8Array(bufLen);
+        analyser.getByteFrequencyData(data);
+
+        ctx.clearRect(0, 0, W, H);
+
+        const barCount = 64;
+        const barW     = (W / barCount) * 0.7;
+        const gap      = (W / barCount) * 0.3;
+        const night    = isNight();
+
+        // Renk paleti: gündüz pembe, gece mor/mavi
+        const colorTop    = night ? 'rgba(180,120,255,'  : 'rgba(255,100,150,';
+        const colorBottom = night ? 'rgba(80,50,180,'    : 'rgba(255,180,200,';
+
+        for (let i = 0; i < barCount; i++) {
+          const val  = data[Math.floor(i * bufLen / barCount)] / 255;
+          const barH = Math.max(3, val * H * 0.85);
+          const x    = i * (barW + gap) + gap / 2;
+          const y    = H - barH;
+
+          // Gradient çubuk
+          const grad = ctx.createLinearGradient(x, y, x, H);
+          grad.addColorStop(0,   colorTop    + (0.7 + val * 0.3) + ')');
+          grad.addColorStop(1,   colorBottom + '0.15)');
+          ctx.fillStyle = grad;
+
+          // Yuvarlak köşeli çubuk
+          const r = Math.min(barW / 2, 4);
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + barW - r, y);
+          ctx.quadraticCurveTo(x + barW, y, x + barW, y + r);
+          ctx.lineTo(x + barW, H);
+          ctx.lineTo(x, H);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+          ctx.fill();
+
+          // Üst parlak nokta
+          if (val > 0.3) {
+            ctx.beginPath();
+            ctx.arc(x + barW / 2, y + 2, barW * 0.3, 0, Math.PI * 2);
+            ctx.fillStyle = night
+              ? `rgba(220,180,255,${val * 0.6})`
+              : `rgba(255,255,255,${val * 0.5})`;
+            ctx.fill();
+          }
+        }
+
+        // Dalga çizgisi (çubukların üstünde)
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (let i = 0; i <= barCount; i++) {
+          const val = data[Math.floor(i * bufLen / barCount)] / 255;
+          const x   = (i / barCount) * W;
+          const y   = H - val * H * 0.85 - 2;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = night
+          ? 'rgba(200,150,255,0.25)'
+          : 'rgba(255,120,160,0.2)';
+        ctx.lineWidth   = 1.5;
+        ctx.stroke();
+      }
+
+      // Müzik çalmaya başlayınca bağlan ve canvas'ı göster
+      music.addEventListener('play', () => {
+        connectAudio();
+        if (audioCtx) {
+          audioCtx.resume().then(() => {
+            vizCanvas.classList.add('active');
+            if (!animFrame) draw();
+          });
+        } else {
+          vizCanvas.classList.add('active');
+          if (!animFrame) draw();
+        }
+      });
+
+      music.addEventListener('pause', () => {
+        vizCanvas.classList.remove('active');
+      });
+
+      music.addEventListener('ended', () => {
+        vizCanvas.classList.remove('active');
+      });
+    })();
+    // ─────────────────────────────────────────────────────────────────
+
+    // ── KELEBEKLER ───────────────────────────────────────────────────
+    const BUTTERFLY_COLORS = [
+      // [kanat rengi, damar rengi]
+      ['#f9a8d4', '#be185d'],  // pembe
+      ['#c4b5fd', '#7c3aed'],  // mor
+      ['#6ee7b7', '#065f46'],  // nane
+      ['#fcd34d', '#92400e'],  // sarı
+      ['#93c5fd', '#1e40af'],  // mavi
+      ['#fda4af', '#9f1239'],  // gül
+    ];
+
+    function makeButterflyEl(color, vein) {
+      const el = document.createElement('div');
+      el.className = 'butterfly';
+      // SVG kelebek — iki simetrik kanat
+      el.innerHTML = `<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sol kanatlar -->
+        <ellipse cx="13" cy="10" rx="11" ry="8"  fill="${color}" opacity="0.9" stroke="${vein}" stroke-width="0.5"/>
+        <ellipse cx="11" cy="20" rx="8"  ry="6"  fill="${color}" opacity="0.75" stroke="${vein}" stroke-width="0.5"/>
+        <!-- Sağ kanatlar -->
+        <ellipse cx="27" cy="10" rx="11" ry="8"  fill="${color}" opacity="0.9" stroke="${vein}" stroke-width="0.5"/>
+        <ellipse cx="29" cy="20" rx="8"  ry="6"  fill="${color}" opacity="0.75" stroke="${vein}" stroke-width="0.5"/>
+        <!-- Gövde -->
+        <ellipse cx="20" cy="14" rx="1.5" ry="8" fill="${vein}" opacity="0.8"/>
+        <!-- Anten -->
+        <path d="M20,6 Q16,1 14,0" stroke="${vein}" stroke-width="0.8" fill="none"/>
+        <path d="M20,6 Q24,1 26,0" stroke="${vein}" stroke-width="0.8" fill="none"/>
+        <circle cx="14" cy="0" r="1" fill="${vein}"/>
+        <circle cx="26" cy="0" r="1" fill="${vein}"/>
+      </svg>`;
+      return el;
+    }
+
+    let butterflies = [];
+
+    function spawnButterflies() {
+      // Eskilerini temizle
+      butterflies.forEach(b => b.remove());
+      butterflies = [];
+
+      const figur = document.querySelector('.insan-figuru');
+      if (!figur) return;
+
+      const rect   = figur.getBoundingClientRect();
+      const cx     = rect.left + rect.width  / 2;
+      const cy     = rect.top  + rect.height / 2;
+      const count  = 5;
+
+      for (let i = 0; i < count; i++) {
+        const [color, vein] = BUTTERFLY_COLORS[i % BUTTERFLY_COLORS.length];
+        const el = makeButterflyEl(color, vein);
+
+        // Karakter etrafında rastgele başlangıç noktası
+        const angle  = (i / count) * Math.PI * 2;
+        const radius = 40 + Math.random() * 30;
+        const startX = cx + Math.cos(angle) * radius - 14;
+        const startY = cy + Math.sin(angle) * radius - 14;
+
+        el.style.left = startX + 'px';
+        el.style.top  = startY + 'px';
+
+        // Her kelebek farklı hız ve yörünge boyutu
+        const duration = 3.5 + Math.random() * 3;
+        const orbitR   = 35 + Math.random() * 45;
+        el.style.animationDuration = duration + 's';
+        el.style.animationDelay    = -(Math.random() * duration) + 's';
+
+        // Yörüngeyi CSS custom property ile kişiselleştir
+        el.style.setProperty('--orbit', orbitR + 'px');
+
+        // Kelebek karakteri takip etsin (her 100ms konum güncelle)
+        const trackInterval = setInterval(() => {
+          if (!el.parentNode) { clearInterval(trackInterval); return; }
+          const r2   = figur.getBoundingClientRect();
+          const ncx  = r2.left + r2.width  / 2;
+          const ncy  = r2.top  + r2.height / 2;
+          const t    = Date.now() / 1000;
+          const a    = (i / count) * Math.PI * 2 + t * (0.4 + i * 0.1);
+          const nx   = ncx + Math.cos(a) * orbitR - 14;
+          const ny   = ncy + Math.sin(a) * (orbitR * 0.55) - 14;
+          el.style.left       = nx + 'px';
+          el.style.top        = ny + 'px';
+          el.style.transition = 'left 0.15s linear, top 0.15s linear';
+          // Yön: sağa gidiyorsa scaleX(-1)
+          const prev = parseFloat(el.dataset.prevX || nx);
+          el.style.transform = nx < prev ? 'scaleX(-1)' : 'scaleX(1)';
+          el.dataset.prevX   = nx;
+        }, 80);
+
+        document.body.appendChild(el);
+        butterflies.push(el);
+      }
+    }
+
+    // Sayfa yüklenince kelebekler çıksın
+    window.addEventListener('load', () => {
+      setTimeout(spawnButterflies, 1500);
+    });
+
+    // Karaktere tıklayınca yeniden çıksın (mevcut click listener'a ek)
+    document.querySelector('.insan-figuru').addEventListener('click', () => {
+      spawnButterflies();
+    });
+    // ─────────────────────────────────────────────────────────────────
+
+  })();
+
+</script>
+
+</body>
+</html>
